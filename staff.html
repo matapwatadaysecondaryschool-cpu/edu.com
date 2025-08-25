@@ -1,0 +1,455 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Matapwata Secondary School - Staff</title>
+<style>
+  /* Base */
+  :root{
+    --brand:#2E8B57;
+    --brand-dark:#14532d;
+    --bg:#f0f7f6;
+    --card:#ffffff;
+    --ink:#333;
+    --muted:#6b7280;
+    --danger:#d32f2f;
+  }
+  *{box-sizing:border-box}
+  body,html{margin:0;padding:0;font-family:Arial, sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+
+  /* Layout */
+  .page-wrapper{display:flex;max-width:1100px;width:95%;background:var(--card);border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1);margin:0 auto;position:relative}
+  #sidebar{width:160px;background:cadetBlue;color:#fff;padding:15px 8px;flex-shrink:0;position:fixed;top:0;bottom:0;left:calc(50% - 550px);overflow-y:auto;border-radius:12px 0 0 12px;text-align:center;z-index:5}
+  #sidebar img.logo{width:80px;height:80px;border-radius:50%;margin-bottom:10px;border:2px solid #fff}
+  #sidebar h2{font-size:1rem;margin:5px 0}
+  #sidebar p.motto{font-size:.8rem;font-style:italic;margin-bottom:10px;color:#cce6d0}
+  #sidebar ul{list-style:none;padding:0;margin:0}
+  #sidebar ul li{margin:2px 0}
+  #sidebar ul li a{color:#fff;text-decoration:none;font-weight:bold;display:block;padding:6px;border-radius:6px;transition:background .3s;font-size:.85rem}
+  #sidebar ul li a:hover, #sidebar ul li a.active{background:var(--brand-dark)}
+
+  .main-content{margin-left:180px;flex:1;padding:20px}
+  .page-header{text-align:center;font-size:2.2rem;font-weight:700;color:var(--brand);margin-bottom:20px}
+  .section{background:#e6f5f0;padding:15px 20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:20px}
+  .section h3{color:var(--brand);margin-bottom:10px}
+
+  /* Staff cards */
+  .staff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .staff-card{background:#fff;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.1);text-align:center;padding:15px;transition:transform .3s, box-shadow .3s}
+  .staff-card:hover{transform:translateY(-5px);box-shadow:0 6px 16px rgba(0,0,0,.15)}
+  .staff-card img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:10px}
+  .staff-card h4{margin:5px 0;color:var(--brand)}
+  .staff-card p{font-size:.9rem;color:#555}
+
+  /* Links list */
+  .links-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .links-list li{margin:0;padding:10px;background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .links-list li a{text-decoration:none;color:var(--brand);font-weight:600;display:inline-block;padding:6px 0;cursor:pointer}
+  .links-list li a:hover{color:var(--brand-dark)}
+
+  /* Modern buttons */
+  .modern-btn{background:var(--brand);color:#fff;padding:10px 18px;margin-right:8px;font-size:1rem;border:none;border-radius:10px;cursor:pointer;box-shadow:0 3px 6px rgba(0,0,0,.16);transition:all .2s}
+  .modern-btn:hover{background:var(--brand-dark);transform:translateY(-1px)}
+  .modern-btn:focus{outline:none;box-shadow:0 0 0 3px rgba(46,139,87,.35)}
+
+  /* Inline auth row (appears next to clicked link) */
+  .inline-auth{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .inline-auth input[type="password"]{
+    width:320px; max-width:100%; height:44px; padding:0 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:1rem; outline:0; transition:border-color .2s, box-shadow .2s;
+  }
+  .inline-auth input[type="password"]:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(46,139,87,.2)}
+  .pass-msg{color:var(--danger);font-size:.95rem;font-weight:600;display:none}
+
+  /* Syllabus select (bigger, modern) */
+  .syllabus-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  #subjectDropdown{
+    width:360px; max-width:100%; height:48px; padding:0 12px; border:1px solid #cbd5e1; border-radius:10px; background:#fff; font-size:1rem; color:#111827; outline:0; transition:border-color .2s, box-shadow .2s; appearance:none;
+    background-image:linear-gradient(45deg, transparent 50%, #6b7280 50%), linear-gradient(135deg, #6b7280 50%, transparent 50%);
+    background-position:calc(100% - 20px) calc(50% + 2px), calc(100% - 15px) calc(50% + 2px); background-size:5px 5px, 5px 5px; background-repeat:no-repeat;
+  }
+  #subjectDropdown:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(46,139,87,.2)}
+
+  footer{background:#3CB371;color:#fff;text-align:center;padding:6px 0;font-size:13px;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:95%;max-width:1100px;border-radius:0 0 12px 12px;z-index:10}
+  footer a{color:#fffacd;text-decoration:none;font-weight:bold}
+
+  @media(max-width:900px){
+    .page-wrapper{flex-direction:column}
+    #sidebar{position:relative;width:100%;left:0;top:0;border-radius:12px 12px 0 0;overflow:hidden}
+    #sidebar ul{display:flex;flex-wrap:wrap;justify-content:space-around}
+    #sidebar ul li{margin:0;flex:1 1 auto;text-align:center}
+    #sidebar ul li a{display:block;padding:10px 6px;font-size:.9rem}
+    .main-content{margin-left:0;padding:15px}
+    footer{width:100%;border-radius:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+  <!-- Sidebar -->
+  <div id="sidebar">
+    <img src="images/school-logo.png" alt="School Logo" class="logo"/>
+    <h2>Matapwata Secondary School</h2>
+    <p class="motto">"<b>Where Success is our Heartfelt Passion</b>"</p>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="academics.html">Academics</a></li>
+      <li><a href="departments.html">Departments</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="staff.html" class="active">Staff</a></li>
+      <li><a href="students.html">Student Life</a></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <h1 class="page-header">Staff Portal</h1>
+    
+    <!-- Teacher Tools & Resources -->
+    <div class="section">
+      <h3>Teacher Tools & Resources</h3>
+      <ul class="links-list" id="teacherLinks">
+        <li>
+          <a href="https://sites.google.com/view/matapwata-secondary-school/mnzathu2">Mnzathu EduReport</a>
+          <div class="pass-msg"></div>
+        </li>
+
+        <!-- Updated Student Results dropdown -->
+        <li>
+          <a href="#" id="viewResultsLink">View Student Results</a>
+          <div class="pass-msg"></div>
+          <div id="resultsDropdown" style="display:none; margin-top:8px;">
+            <ul class="links-list">
+              <li><a  href="https://sites.google.com/view/matapwata-secondary-school/results/term1">Term 1</a></li>
+              <li><a  href="https://sites.google.com/view/matapwata-secondary-school/results/term2">Term 2</a></li>
+              <li><a  href="https://sites.google.com/view/matapwata-secondary-school/results/term3">Term 3</a></li>
+              <li><a  href="https://sites.google.com/view/matapwata-secondary-school/results/mock">Mock Exam</a></li>
+              <li><a  href="https://sites.google.com/view/matapwata-secondary-school/results/jce">JCE</a></li>
+              <li><a  href="https://sites.google.com/view/matapwata-secondary-school/results/msce">MSCE</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li>
+          <a class="guarded" href="downloads/conduct.pdf">Teacher Code of Conduct</a>
+          <div class="pass-msg"></div>
+        </li>
+        <li>
+          <a href="https://sites.google.com/view/matapwata-secondary-school/data">View School Data</a>
+          <div class="pass-msg"></div>
+        </li>
+        <li>
+          <a href="downloads/NES.pdf">National Educational Standards</a>
+          <div class="pass-msg"></div>
+        </li>
+        <li>
+          <a class="guarded" href="downloads/duty-roster.pdf">Duty Roster</a>
+          <div class="pass-msg"></div>
+        </li>
+        <li>
+          <a  href="downloads/education-act.pdf">Education Act</a>
+          <div class="pass-msg"></div>
+        </li>
+        <li>
+          <a href="https://teacherscouncil.mw">Teachers' Council</a>
+          <div class="pass-msg"></div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Curriculum & Syllabus Section -->
+    <div class="section">
+      <h3>Curriculum & Syllabus</h3>
+      <div style="margin-bottom:10px;">
+        <button class="modern-btn" onclick="showDropdown('curriculumOptions')">Curriculum</button>
+        <button class="modern-btn" onclick="showDropdown('syllabusOptions')">Syllabus</button>
+      </div>
+
+      <!-- Curriculum links (guarded) -->
+      <div id="curriculumOptions" style="display:none; margin-top:10px;">
+        <ul class="links-list">
+          <li>
+            <a class="guarded" href="curriculum/junior-curriculum.pdf">Junior Curriculum</a>
+            <div class="pass-msg"></div>
+          </li>
+          <li>
+            <a class="guarded" href="curriculum/senior-curriculum.pdf">Senior Curriculum</a>
+            <div class="pass-msg"></div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Syllabus dropdown (guarded via inline input) -->
+      <div id="syllabusOptions" style="display:none; margin-top:10px;">
+        <div class="syllabus-row">
+          <select id="subjectDropdown" aria-label="Select Syllabus">
+            <option value="">Select Subject</option>
+            <option value="syllabus/junior/English-junior-syllabus.pdf">English (Junior)</option>
+            <option value="syllabus/senior/English-senior-syllabus.pdf">English (Senior)</option>
+            <option value="syllabus/junior/Agriculture-junior-syllabus.pdf">Agriculture (Junior)</option>
+            <option value="syllabus/senior/Agriculture-senior-syllabus.pdf">Agriculture (Senior)</option>
+            <option value="syllabus/junior/Bible-Knowledge-junior-syllabus.pdf">Bible Knowledge (Junior)</option>
+            <option value="syllabus/senior/Bible-Knowledge-senior-syllabus.pdf">Bible Knowledge (Senior)</option>
+            <option value="syllabus/junior/Biology-junior-syllabus.pdf">Biology (Junior)</option>
+            <option value="syllabus/senior/Biology-senior-syllabus.pdf">Biology (Senior)</option>
+            <option value="syllabus/junior/Business-studies-junior-syllabus.pdf">Business Studies (Junior)</option>
+            <option value="syllabus/senior/Business-studies-senior-syllabus.pdf">Business Studies (Senior)</option>
+            <option value="syllabus/junior/Chemistry-junior-syllabus.pdf">Chemistry (Junior)</option>
+            <option value="syllabus/senior/Chemistry-senior-syllabus.pdf">Chemistry (Senior)</option>
+            <option value="syllabus/junior/Chichewa-junior-syllabus.pdf">Chichewa (Junior)</option>
+            <option value="syllabus/senior/Chichewa-senior-syllabus.pdf">Chichewa (Senior)</option>
+            <option value="syllabus/junior/Geography-junior-syllabus.pdf">Geography (Junior)</option>
+            <option value="syllabus/senior/Geography-senior-syllabus.pdf">Geography (Senior)</option>
+            <option value="syllabus/junior/History-junior-syllabus.pdf">History (Junior)</option>
+            <option value="syllabus/senior/History-senior-syllabus.pdf">History (Senior)</option>
+            <option value="syllabus/junior/Life-skills-junior-syllabus.pdf">Life Skills (Junior)</option>
+            <option value="syllabus/senior/Life-skills-senior-syllabus.pdf">Life Skills (Senior)</option>
+            <option value="syllabus/junior/Mathematics-junior-syllabus.pdf">Mathematics (Junior)</option>
+            <option value="syllabus/senior/Mathematics-senior-syllabus.pdf">Mathematics (Senior)</option>
+            <option value="syllabus/junior/Physics-junior-syllabus.pdf">Physics (Junior)</option>
+            <option value="syllabus/senior/Physics-senior-syllabus.pdf">Physics (Senior)</option>
+            <option value="syllabus/junior/Social-studies-junior-syllabus.pdf">Social Studies (Junior)</option>
+            <option value="syllabus/senior/Social-studies-senior-syllabus.pdf">Social Studies (Senior)</option>
+            <option value="syllabus/junior/Computer-Studies-junior-syllabus.pdf">Computer Studies (Junior)</option>
+            <option value="syllabus/senior/Computer-Studies-senior-syllabus.pdf">Computer Studies (Senior)</option>
+          </select>
+        </div>
+        <div class="pass-msg" id="syllabusMsg"></div>
+      </div>
+    </div>
+
+    <!-- Staff Grid -->
+    <div class="section">
+      <h3>Our Esteemed Staff</h3>
+      <div class="staff-grid">
+ 
+      <div class="staff-card">
+      <img src="images/teacher.jpg" alt="Mr. Chikondi"/>
+      <h4>Mr. D. Mwala</h4>
+      <p><strong>Head teacher</strong></p>
+    </div>
+    
+      <div class="staff-card">
+        <img src="images/teacher1.jpg" alt="Mr. Chikondi"/>
+        <h4>Mr. H. Mpwapwa</h4>
+        <p><strong>Deputy Headteacher</strong> <br> English</p>
+      </div>
+      <div class="staff-card">
+        <img src="images/teacher2.jpg" alt="Ms. Grace"/>
+        <h4>Mr. C. Loti</h4>
+        <p>English and Geography</p>
+      </div>
+<div class="staff-card">
+        <img src="images/teacher3.jpg" alt="Ms. Grace"/>
+        <h4><strong>Mr. V. Bello</strong><br></h4>
+        <p><strong>Bursar</strong> <br> Bible Knowledge & History</p>
+      </div>
+<div class="staff-card">
+        <img src="images/teacher4.jpg" alt="Ms. Grace"/>
+        <h4>Ms. Grace</h4>
+        <p>Mathematics & Analytical Studies</p>
+      </div>
+<div class="staff-card">
+        <img src="images/teacher5.jpg" alt="Ms. Grace"/>
+        <h4>Ms. Grace</h4>
+        <p>Mathematics & Analytical Studies</p>
+      </div>
+<div class="staff-card">
+        <img src="images/teacher6.jpg" alt="Ms. Grace"/>
+        <h4>Ms. Grace</h4>
+        <p>Mathematics & Analytical Studies</p>
+      </div>
+<div class="staff-card">
+        <img src="images/teacher7.jpg" alt="Ms. Grace"/>
+        <h4>Ms. Grace</h4>
+        <p>Mathematics & Analytical Studies</p>
+      </div>
+<div class="staff-card">
+        <img src="images/teacher8.jpg" alt="Ms. Grace"/>
+        <h4>Ms. M. Gonani</h4>
+        <p>Mathematics & Biology</p>
+      </div>
+<div class="staff-card">
+        <img src="images/teacher9.jpg" alt="Ms. Grace"/>
+        <h4>Ms. Grace</h4>
+        <p>Mathematics & Analytical Studies</p>
+      </div>
+<div class="staff-card">
+        <img src="images/teacher10.jpg" alt="Ms. Grace"/>
+        <h4>Ms. Grace</h4>
+        <p>Mathematics & Analytical Studies</p>
+      </div>
+<div class="staff-card">
+        <img src="images/teacher11.jpg" alt="Ms. Grace"/>
+        <h4>Ms. Grace</h4>
+        <p>Mathematics & Analytical Studies</p>
+      </div>
+<div class="staff-card">
+        <img src="images/teacher12.jpg" alt="Ms. Grace"/>
+        <h4>Ms. Grace</h4>
+        <p>Mathematics & Analytical Studies</p>
+      </div>
+<div class="staff-card">
+        <img src="images/teacher13.jpg" alt="Ms. Grace"/>
+        <h4>Ms. Grace</h4>
+        <p>Mathematics & Analytical Studies</p>
+      </div>
+<div class="staff-card">
+        <img src="images/teacher14.jpg" alt="Ms. Grace"/>
+        <h4>Ms. Grace</h4>
+        <p>Mathematics & Analytical Studies</p>
+      </div>
+<div class="staff-card">
+        <img src="images/teacher15.jpg" alt="Ms. Grace"/>
+        <h4>Ms. Grace</h4>
+        <p>Mathematics & Analytical Studies</p>
+      </div>
+<div class="staff-card">
+        <img src="images/teacher16.jpg" alt="Ms. Grace"/>
+        <h4>Ms. Grace</h4>
+        <p>Mathematics & Analytical Studies</p>
+      </div>
+<div class="staff-card">
+        <img src="images/teacher17.jpg" alt="Ms. Grace"/>
+        <h4>Ms. Grace</h4>
+        <p>Mathematics & Analytical Studies</p>
+      </div>
+<div class="staff-card">
+        <img src="images/teacher18.jpg" alt="Ms. Grace"/>
+        <h4>Ms. Grace</h4>
+        <p>Mathematics & Analytical Studies</p>
+      </div>
+
+      <div class="staff-card">
+        <img src="images/teacher19.jpg" alt="Mr. Peter"/>
+        <h4>Mr. Peter</h4>
+        <p>English & Language Arts</p>
+      </div>
+      <div class="staff-card">
+        <img src="images/teacher20.jpg" alt="Ms. Thandi"/>
+        <h4>Ms. Thandi</h4>
+        <p>History & Social Studies</p>
+      </div>
+        <div class="staff-card">
+        <img src="images/teacher21.jpg" alt="Ms. Thandi"/>
+        <h4>Ms. Thandi</h4>
+        <p>History & Social Studies</p>
+      </div>
+      <div class="staff-card">
+        <img src="images/teacher22.jpg" alt="Mr. Joseph"/>
+        <h4>Mr. Joseph</h4>
+        <p>Business & Creative Arts</p>
+      </div> 
+
+      </div>
+
+<br><br><br><br><br><br>
+    </div>
+  </div>
+</div>
+
+<footer>
+    <p>© 2025 Matapwata Secondary School | 📍 Thyolo, Malawi | 📞 +265 884943060 |✉ P.O.Box 6, Goliati |Designed by Mnzathu </p>
+    <p>
+        <a href="https://wa.me/265884943060" target="_blank">WhatsApp</a> |
+        <a href="https://www.facebook.com/profile.php?id=61573559297292" target="_blank">Facebook</a> |
+        <a href="mailto:matapwatadaysecondaryschool@gmail.com">Email</a>
+    </p>
+</footer>
+
+<script>
+  const PASSKEY = "MSS6";
+
+  // Toggle sections
+  function showDropdown(id){
+    document.getElementById('curriculumOptions').style.display = 'none';
+    document.getElementById('syllabusOptions').style.display = 'none';
+    if(id) document.getElementById(id).style.display = 'block';
+  }
+
+  /* ========= Inline auth for LINKS (Teacher Tools + Curriculum) ========= */
+  function addInlineAuth(afterEl, href){
+    const li = afterEl.closest('li');
+    li.querySelectorAll('.inline-auth').forEach(n => n.remove());
+    const row = document.createElement('div');
+    row.className = 'inline-auth';
+    const input = document.createElement('input');
+    input.type = 'password';
+    input.placeholder = 'Pass key';
+    input.setAttribute('aria-label','Pass key');
+    const msg = li.querySelector('.pass-msg') || document.createElement('div');
+    msg.className = 'pass-msg';
+    msg.style.display = 'none';
+
+    input.addEventListener('input', () => {
+      if (input.value.length === 4){
+        if (input.value === PASSKEY){
+          window.open(href, '_blank');
+          row.remove();
+          msg.style.display = 'none';
+        } else {
+          input.value = '';
+          msg.textContent = 'INCORRECT PASSKEY';
+          msg.style.display = 'block';
+          input.focus();
+        }
+      }
+    });
+
+    row.appendChild(input);
+    li.insertBefore(row, (msg.nextSibling || li.lastChild));
+    input.focus();
+  }
+
+  // Event delegation for all guarded links
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a.guarded');
+    if(!a) return;
+    e.preventDefault();
+    addInlineAuth(a, a.href);
+  });
+
+  /* ========= Inline auth for SYLLABUS DROPDOWN ========= */
+  const subjectDropdown = document.getElementById('subjectDropdown');
+  const syllabusMsg = document.getElementById('syllabusMsg');
+  subjectDropdown.addEventListener('change', () => {
+    const file = subjectDropdown.value;
+    document.querySelectorAll('#syllabusOptions .inline-auth').forEach(n => n.remove());
+    syllabusMsg.style.display = 'none';
+    if (!file) return;
+    const row = document.createElement('div');
+    row.className = 'inline-auth';
+    const input = document.createElement('input');
+    input.type = 'password';
+    input.placeholder = 'Pass key';
+    input.setAttribute('aria-label','Pass key for syllabus');
+    row.appendChild(input);
+    subjectDropdown.parentNode.appendChild(row);
+    input.focus();
+    input.addEventListener('input', () => {
+      if (input.value.length === 4){
+        if (input.value === PASSKEY){
+          window.open(file, '_blank');
+          row.remove();
+          subjectDropdown.value = '';
+        } else {
+          input.value = '';
+          syllabusMsg.textContent = 'INCORRECT PASSKEY';
+          syllabusMsg.style.display = 'block';
+          input.focus();
+        }
+      }
+    });
+  });
+
+  /* ========= Student Results Dropdown ========= */
+  const viewResultsLink = document.getElementById('viewResultsLink');
+  const resultsDropdown = document.getElementById('resultsDropdown');
+  viewResultsLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    resultsDropdown.style.display = resultsDropdown.style.display === 'block' ? 'none' : 'block';
+  });
+</script>
+</body>
+</html>

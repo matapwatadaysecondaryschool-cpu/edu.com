@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matapwata Secondary School - About Us</title>
+<style>
+
+/* ===== Global Styling ===== */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f5f3fa; 
+    color: #2c2c2c;
+    min-height: 100vh;
+    padding-bottom: 70px; 
+}
+
+/* Page Wrapper */
+.page-wrapper {
+    display: flex;
+    flex-wrap: nowrap;
+    max-width: 1150px;
+    width: 95%;
+    margin: 20px auto;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+/* Sidebar */
+#sidebar {
+    width: 160px;
+    background: cadetBlue;
+    color: white;
+    padding: 20px 10px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 575px);
+    border-radius: 14px 0 0 14px;
+    text-align: center;
+    overflow-y: auto;
+}
+#sidebar img.logo { 
+    width: 80px; height: 80px; border-radius: 50%; 
+    margin-bottom: 12px; border: 2px solid white; 
+}
+#sidebar h2 { font-size: 1rem; margin: 6px 0; font-weight: bold; letter-spacing: 0.5px; }
+#sidebar p.motto { font-size: 0.8rem; font-style: italic; margin-bottom: 14px; color:white; }
+#sidebar ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
+#sidebar ul li { margin: 2px 0; }
+#sidebar ul li a {
+    color: white; text-decoration: none; font-weight: bold;
+    display: block; padding: 7px; border-radius: 6px;
+    transition: background 0.3s;
+    font-size: 0.85rem; letter-spacing: 0.3px;
+}
+#sidebar ul li a:hover, 
+#sidebar ul li a.active { background: #4a148c; }
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 25px;
+    margin-left: 210px;
+    box-sizing: border-box;
+}
+
+/* Title */
+.school-title {
+    text-align: center;
+    font-family: 'Segoe UI Semibold', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 28px;
+    background: linear-gradient(90deg, #6a1b9a, #8e24aa, #ba68c8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 1px 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Section Styling */
+.section {
+    background: #f3e5f5; 
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    margin-bottom: 22px;
+    border-left: 6px solid #8e24aa; 
+}
+.section h3 { color: #6a1b9a; margin-bottom: 14px; font-size: 1.3rem; }
+.section p, .section li { color: #333; line-height: 1.7; font-size: 1rem; }
+.section img { 
+    width: 100%; max-width: 520px; 
+    border-radius: 12px; display: block; margin: 18px auto; 
+}
+
+/* Columns */
+.two-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.column { flex: 1 1 46%; }
+
+/* Footer */
+footer {
+    background: #8e24aa;
+    color: white;
+    text-align: center;
+    padding: 12px 0;
+    font-size: 14px;
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 1150px;
+    border-radius: 0 0 14px 14px;
+    z-index: 10;
+}
+footer p { margin: 4px 0; font-size: 0.9rem; }
+footer a { color: #e1bee7; text-decoration: none; font-weight: bold; }
+footer a:hover { text-decoration: underline; }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .page-wrapper { flex-direction: column; }
+    #sidebar {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        border-radius: 14px 14px 0 0;
+        left: 0;
+        transform: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 14px 6px;
+    }
+    #sidebar ul { flex-direction: row; flex-wrap: wrap; justify-content: center; width: 100%; }
+    #sidebar ul li { margin: 3px 5px; }
+    #sidebar ul li a { padding: 6px 8px; font-size: 0.8rem; }
+    .main-content { margin-left: 0; padding: 16px; }
+    .two-columns { flex-direction: column; }
+    .column { flex: 1 1 100%; }
+    .school-title { font-size: 2rem; margin-bottom: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+    <!-- Sidebar / Navbar -->
+    <div id="sidebar">
+        <img src="images/school-logo.png" alt="School Logo" class="logo">
+        <h2>Matapwata Secondary School</h2>
+        <p class="motto">"<b>Where Success is our Heartfelt Passion</b>"</p>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About Us</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="departments.html">Departments</a></li>
+            <li><a href="admissions.html">Admissions</a></li>
+            <li><a href="staff.html">Staff</a></li>
+            <li><a href="students.html">Student Life</a></li>
+           
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1 class="school-title">About Matapwata Secondary School</h1>
+
+       <!-- About Section -->
+<div class="section">
+    <h3>About Us</h3>
+    <div class="two-columns">
+        <div class="column">
+            <p>Matapwata Secondary School is a premier government institution in Thyolo, Malawi, admitting students through national selection. With a balanced emphasis on <strong>academic excellence</strong> and <strong>character formation</strong>, the school equips learners for higher education and responsible citizenship.</p>
+            <p>Our dedicated teaching staff nurtures intellectual curiosity, ethical values, leadership capacity, and social responsibility. Holistic development is fostered through sports, debates, arts, and cultural programs, ensuring our students thrive both in and beyond the classroom.</p>
+          <p style="margin-top: 15px;">At Matapwata, we are committed to cultivating a learning environment where inclusivity, innovation, and resilience thrive. By empowering students with both knowledge and life skills, we prepare them to confidently face challenges, embrace opportunities, and become responsible leaders who contribute meaningfully to society.</p>
+        </div>
+        <div class="column">
+            <p>Beyond academics, students benefit from co-curricular activities, mentorship, and enriching educational excursions that broaden horizons and inspire lifelong learning.</p>
+            <img src="images/school.jpg" alt="School Campus">
+        </div>
+    </div>
+   
+
+
+        <!-- Core Values -->
+        <div class="section">
+            <h3>Our Core Values</h3>
+            <ul>
+                <li>Integrity and Honesty</li>
+                <li>Academic Excellence</li>
+                <li>Discipline and Respect</li>
+                <li>Teamwork and Leadership</li>
+                <li>Community Service</li>
+            </ul>
+        </div>
+
+        <!-- History -->
+        <div class="section">
+            <h3>Our History</h3>
+            <p>Founded in January, 2013, Matapwata Secondary School has grown into one of the most respected institutions within the Shire Highlands Education Division. From its modest beginnings, the school has consistently upheld a tradition of excellence in both academics and co-curricular engagement.</p>
+            <p>Our record speaks for itself: a <strong>100% pass rate at the Junior Certificate of Education (JCE)</strong> and consistently strong performance at the Malawi School Certificate of Education (MSCE). In 2025, twenty of our students gained admission to public universities — a milestone we are exceptionally proud of.</p>
+            <p>Today, guided by a clear vision and unwavering values, Matapwata continues to nurture disciplined, responsible, and capable young leaders, inspiring them to positively impact society.</p>
+        </div>
+
+        <!-- Facilities -->
+        <div class="section">
+            <h3>Facilities</h3>
+            <ul>
+                <li>Modern science laboratories</li>
+                <li>Fully equipped computer laboratory</li>
+                <li>Library and study halls</li>
+                <li>Sports and recreation fields</li>
+                <li>Dedicated music and arts studios</li>
+            </ul>
+        </div>
+
+        <!-- Activities & Achievements -->
+        <div class="section">
+            <h3>Activities & Achievements</h3>
+            <ul>
+                <li>Drama: Ranked <strong>5th nationally</strong> in the National Drama Competition (2025), making us <strong>1st in the Shire Highlands Education Division</strong></li>
+                <li>Debates, quizzes, and cultural festivals</li>
+                <li>Community outreach and environmental conservation initiatives</li>
+                <li>Student mentorship and leadership development</li>
+                <li>Academic and co-curricular excellence awards</li>
+            </ul>
+            <img src="images/award1.jpg" alt="Student Activities and Achievements">
+        </div>
+
+        <!-- Visitors -->
+        <div class="section">
+            <h3>Visitors & Community Engagement</h3>
+            <p>Our students and teachers actively participate in community partnerships, outreach programs, and educational exchanges. These initiatives strengthen global and local connections, broaden perspectives, and enhance learning experiences.</p>
+            <img src="images/visit1.jpg" alt="Visitors at Matapwata">
+        </div>
+
+        <!-- Co-Curricular -->
+        <div class="section">
+            <h3>Co-Curricular Programs</h3>
+            <ul>
+                <li>Sports: Football, Volleyball, Athletics</li>
+                <li>Clubs: Science, Debate, Drama, Music</li>
+                <li>Arts & Cultural Festivals</li>
+                <li>Community Service and Volunteer Projects</li>
+                <li>Educational Trips and Excursions</li>
+            </ul>
+            <img src="images/co-curricular.jpg" alt="Co-Curricular Programs">
+        </div>
+
+        <!-- Gallery -->
+        <div class="section">
+            <h3>Gallery</h3>
+            <p>A glimpse of our vibrant school life, achievements, and events.</p>
+            <div class="two-columns">
+                <div class="column"><img src="images/gallery1.jpg" alt="Gallery Image 1"></div>
+                <div class="column"><img src="images/gallery2.jpg" alt="Gallery Image 2"></div>
+                <div class="column"><img src="images/gallery3.jpg" alt="Gallery Image 3"></div>
+                <div class="column"><img src="images/gallery4.jpg" alt="Gallery Image 4"></div>
+                <div class="column"><img src="images/gallery5.jpg" alt="Gallery Image 5"></div>   
+                <div class="column"><img src="images/gallery6.jpg" alt="Gallery Image 6"></div>
+                <div class="column"><img src="images/gallery7.jpg" alt="Gallery Image 7"></div>
+                <div class="column"><img src="images/gallery8.jpg" alt="Gallery Image 8"></div>
+            </div>
+        </div>
+        <hr style="border: 2px solid #8e24aa">
+    </div>
+</div>
+
+<br><br>
+
+<footer>
+    <p>© 2025 Matapwata Secondary School | 📍 Thyolo, Malawi | 📞 +265 884943060 |✉ P.O.Box 6, Goliati |Designed by Mnzathu </p>
+    <p>
+        <a href="https://wa.me/265884943060" target="_blank">WhatsApp</a> |
+        <a href="https://www.facebook.com/profile.php?id=61573559297292" target="_blank">Facebook</a> |
+        <a href="mailto:matapwatadaysecondaryschool@gmail.com">Email</a>
+    </p>
+</footer>
+
+
+</body>
+</html>

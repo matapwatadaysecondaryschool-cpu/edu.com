@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matapwata Secondary School - Departments</title>
+<style>
+/* ===== Global Styles ===== */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #e6f2f7;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* Page Wrapper */
+.page-wrapper {
+    display: flex;
+    max-width: 1100px;
+    width: 95%;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Sidebar */
+#sidebar {
+    width: 160px;
+    background: cadetBlue;
+    color: white;
+    padding: 15px 8px;
+    flex-shrink: 0;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 550px);
+    overflow-y: auto;
+    border-radius: 12px 0 0 12px;
+    text-align: center;
+    z-index: 5;
+}
+#sidebar img.logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 2px solid white;
+}
+#sidebar h2 { font-size: 1rem; margin: 5px 0; }
+#sidebar p.motto { font-size: 0.8rem; font-style: italic; margin-bottom: 10px; color: #b3e5fc; }
+#sidebar ul { list-style: none; padding: 0; margin: 0; }
+#sidebar ul li { margin: 2px 0; }
+#sidebar ul li a {
+    color: white; text-decoration: none; font-weight: bold;
+    display: block; padding: 6px; border-radius: 6px;
+    transition: background 0.3s;
+    font-size: 0.85rem;
+}
+#sidebar ul li a:hover, #sidebar ul li a.active { background: #01579b; }
+
+/* Main Content */
+.main-content {
+    margin-left: 200px;
+    flex: 1;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Page Header */
+.page-header {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #0277bd;
+    margin-bottom: 20px;
+}
+
+/* Sections */
+.section {
+    background: #e1f5fe;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+.section h3 { color: #01579b; margin-bottom: 10px; }
+.section p, .section ul { color: #333; line-height: 1.6; }
+.section img { width: 100%; max-width: 500px; border-radius: 12px; display: block; margin: 15px auto; }
+
+/* Footer */
+footer {
+    background: #0288d1;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 14px;
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 1100px;
+    border-radius: 0 0 12px 12px;
+    z-index: 10;
+}
+footer p { margin: 4px 0; }
+footer a { color: #b3e5fc; text-decoration: none; font-weight: bold; }
+
+/* ===== Responsive ===== */
+@media(max-width: 900px){
+    .page-wrapper { flex-direction: column; }
+    #sidebar {
+        position: relative;
+        width: 100%;
+        left: 0;
+        top: 0;
+        border-radius: 12px 12px 0 0;
+        overflow: hidden;
+    }
+    #sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+    #sidebar ul li {
+        margin: 0;
+        flex: 1 1 auto;
+        text-align: center;
+    }
+    #sidebar ul li a { padding: 10px 6px; font-size: 0.9rem; }
+    .main-content { margin-left: 0; padding: 15px; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+    <!-- Sidebar -->
+    <div id="sidebar">
+        <img src="images/school-logo.png" alt="School Logo" class="logo">
+        <h2>Matapwata Secondary School</h2>
+        <p class="motto">"<strong>Where Success is our Heartfelt Passion</strong>"</p>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="departments.html" class="active">Departments</a></li>
+            <li><a href="admissions.html">Admissions</a></li>
+            <li><a href="staff.html">Staff</a></li>
+            <li><a href="students.html">Student Life</a></li>
+           
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1 class="page-header">Academic Departments</h1>
+
+        <!-- Sciences Department -->
+        <div class="section">
+            <h3>Sciences</h3>
+            <p>The Sciences Department offers Agriculture, Biology, Chemistry, Mathematics Physics, and Computer Studies. Students engage in hands-on experiments, scientific research, and innovative technology projects to develop analytical thinking, problem-solving, and practical skills.</p>
+            <img src="images/science-dept.jpg" alt="Sciences Department">
+        </div>
+
+        <!-- Languages Department -->
+        <div class="section">
+            <h3>Languages</h3>
+            <p>The Languages Department encompasses English, Chichewa, and other local and foreign languages. Learners are guided to excel in reading, writing, comprehension, and communication skills while nurturing literary appreciation and linguistic proficiency.</p>
+            <img src="images/languages-dept.jpg" alt="Languages Department">
+        </div>
+
+        <!-- Humanities Department -->
+        <div class="section">
+            <h3>Humanities</h3>
+            <p>The Humanities Department includes History, Geography, Social Studies, Bible Knowledge, and Life Skills. Students develop critical thinking, cultural awareness, civic responsibility, and creative talents through immersive and interdisciplinary learning experiences.</p>
+            <img src="images/humanities-dept.jpg" alt="Humanities Department">
+        </div>
+
+        <!-- Co-curricular Activities -->
+        <div class="section">
+            <h3>Co-curricular & Enrichment Programs</h3>
+            <p>Departments organize field trips, exhibitions, debates, competitions, and community service initiatives. These programs complement academic learning, foster holistic development, and cultivate leadership, teamwork, and innovation.</p>
+        </div>
+
+        <hr style="border: 2px solid #0288d1">
+    </div>
+</div>
+
+<br><br><br><br>
+
+<!-- Footer -->
+<footer>
+    <p>© 2025 Matapwata Secondary School | 📍 Thyolo, Malawi | 📞 +265 884943060 |✉ P.O.Box 6, Goliati |Designed by Mnzathu </p>
+    <p>
+        <a href="https://wa.me/265884943060" target="_blank">WhatsApp</a> |
+        <a href="https://www.facebook.com/profile.php?id=61573559297292" target="_blank">Facebook</a> |
+        <a href="mailto:matapwatadaysecondaryschool@gmail.com">Email</a>
+    </p>
+</footer>
+</body>
+</html>

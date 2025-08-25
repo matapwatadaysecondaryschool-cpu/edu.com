@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Matapwata Secondary School - Home</title>
+<style>
+/* ===== Global ===== */
+*{box-sizing:border-box}
+html,body{
+  margin:0; padding:0; font-family:Arial, sans-serif; color:#222;
+  background:#f4f6f8; min-height:100vh;
+}
+
+/* Page Wrapper */
+.page-wrapper{
+  display:flex;
+  max-width:1100px; width:95%;
+  background:#fff; border-radius:12px;
+  box-shadow:0 4px 15px rgba(0,0,0,.1);
+  margin:20px auto;
+}
+
+/* Sidebar */
+#sidebar{
+  width:170px; background:cadetBlue; color:#fff; padding:15px 8px;
+  position:fixed; top:0; bottom:0; left:calc(50% - 550px);
+  overflow-y:auto; border-radius:12px 0 0 12px; text-align:center; z-index:5;
+}
+#sidebar img.logo{width:80px; height:80px; border-radius:50%; border:2px solid #fff; margin-bottom:10px;}
+#sidebar h2{font-size:1rem; margin:6px 0}
+#sidebar p.motto{font-size:.8rem; font-style:italic; color:#ccc; margin:0 0 10px}
+#sidebar ul{list-style:none; padding:0; margin:0}
+#sidebar li{margin:2px 0}
+#sidebar a{
+  display:block; padding:8px; border-radius:6px; color:#fff; text-decoration:none;
+  font-weight:bold; font-size:.85rem; transition:background .3s;
+}
+#sidebar a:hover, #sidebar a.active{background:#34495E}
+
+/* Main */
+.main-content{flex:1; padding:20px; margin-left:200px;}
+
+/* Titles */
+.school-title{
+  text-align:center; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size:2.2rem; font-weight:bold; color:#2980B9; margin:10px 0 18px;
+}
+
+/* Sections */
+.section{
+  background:#ecf0f1; padding:16px 20px; border-radius:12px;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+  margin-bottom:20px; border-left:6px solid #2980B9;
+}
+.section h3, .welcome-heading{color:#1F618D; margin:0 0 12px}
+.section p,.section ul{line-height:1.6}
+
+/* Principal Wrap */
+.principal-wrap{
+  display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;
+}
+
+/* Slideshow */
+.principal-photo{
+  position:relative; width:320px; flex:0 0 320px; border-radius:12px; overflow:hidden;
+}
+.slide{display:none;}
+.slide img{width:100%; height:400px; object-fit:cover; border-radius:12px;}
+.prev, .next {
+  cursor:pointer; position:absolute; top:50%; width:auto; padding:8px;
+  margin-top:-22px; color:white; font-weight:bold; font-size:18px;
+  transition:0.3s; border-radius:0 3px 3px 0; user-select:none;
+  background:rgba(0,0,0,0.5);
+}
+.next{right:0; border-radius:3px 0 0 3px;}
+.prev:hover, .next:hover{background:rgba(0,0,0,0.8);}
+
+/* Principal Text */
+.principal-text{flex:1 1 320px;}
+.welcome-heading{font-size:2rem; margin-bottom:12px; color:#27AE60}
+
+/* Stories grid */
+.stories{display:flex; flex-wrap:wrap; gap:15px; justify-content:flex-start;}
+.story{flex:1 1 45%; background:#fff; padding:10px; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,.1);}
+.story figure,.story .image-box{width:100%; margin:0;}
+.story img{width:100%; height:auto; display:block; border-radius:8px;}
+.image-box{position:relative; display:inline-block; width:100%;}
+.image-box img{width:100%; border-radius:8px; display:block;}
+.image-box .overlay{
+  position:absolute; bottom:8px; left:8px; right:8px;
+  background:rgba(0,0,0,0.6); color:#fff; font-size:0.9rem;
+  padding:6px 10px; border-radius:6px; text-align:center;
+}
+
+/* Results buttons */
+.results-link{
+  display:inline-block; padding:10px 20px; margin:10px 6px 0 0;
+  background:#2980B9; color:#fff; font-weight:bold; text-decoration:none;
+  border-radius:8px; transition:background .3s;
+}
+.results-link:hover{background:#1F618D}
+
+/* Footer */
+footer{
+  background:#34495E; color:#fff; text-align:center; padding:10px 0; font-size:14px;
+  position:fixed; bottom:0; left:50%; transform:translateX(-50%);
+  width:95%; max-width:1100px; border-radius:0 0 12px 12px; z-index:10;
+}
+footer p{margin:4px 0}
+footer a{color:#F1C40F; text-decoration:none; font-weight:bold}
+
+/* ===== Responsive ===== */
+@media (max-width:900px){
+  .page-wrapper{flex-direction:column}
+  #sidebar{
+    position:relative; left:0; top:0; bottom:auto; width:100%;
+    border-radius:12px 12px 0 0; overflow:hidden;
+  }
+  #sidebar ul{display:flex; flex-wrap:wrap; justify-content:space-around}
+  #sidebar li{margin:0; flex:1 1 auto}
+  #sidebar a{padding:10px 6px; font-size:.9rem}
+  .main-content{margin-left:0; padding:15px}
+  .stories{flex-direction:column}
+  .results-link{display:block; width:100%; text-align:center}
+  footer{width:100%; border-radius:0}
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+  <!-- Sidebar -->
+  <aside id="sidebar">
+    <img src="images/school-logo.png" alt="School Logo" class="logo">
+    <h2>Matapwata Secondary School</h2>
+    <p class="motto">"<b>Where suceess is our Heartfelt Passion</b>"</p>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="academics.html">Academics</a></li>
+      <li><a href="departments.html">Departments</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="staff.html">Staff</a></li>
+      <li><a href="students.html">Student Life</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <h3 class="school-title">Matapwata Secondary School</h3>
+    <h2 class="school-title" style="color:#D35400">Welcome</h2>
+
+    <!-- Slideshow + Principal's Welcome Text -->
+    <section class="section">
+      <div class="principal-wrap">
+        <!-- Slideshow -->
+        <div class="principal-photo">
+          <div class="slideshow-container">
+            <div class="slide"><img src="images/school1.jpg" alt="School 1"></div>
+            <div class="slide"><img src="images/school2.jpg" alt="School 2"></div>
+            <div class="slide"><img src="images/school3.jpg" alt="School 3"></div>
+            <div class="slide"><img src="images/school4.jpg" alt="School 4"></div>
+            <div class="slide"><img src="images/school5.jpg" alt="School 5"></div>
+            <div class="slide"><img src="images/school6.jpg" alt="School 6"></div>
+            <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
+            <a class="next" onclick="changeSlide(1)">&#10095;</a>
+          </div>
+        </div>
+
+        <!-- Principal Welcome Text -->
+        <div class="principal-text">
+          <h2 class="welcome-heading">Message from the Principal</h2>
+          <h7 class="principal-name" style="color:brown; text-align:right"><i><strong>-Mr. D. B. Mwala</strong></i></h7>
+          <p>At <strong>Matapwata Secondary School</strong>, we are unwavering in our pursuit of academic distinction and the holistic growth of every learner. Our mission is to cultivate responsible citizens, enriched with knowledge, skills, and values that empower them to excel in a dynamic and competitive global environment.</p>
+          <p>Through an extensive range of co-curricular and extracurricular programs, we foster innovation, leadership, creativity, and collaboration — nurturing qualities essential for lifelong success.</p>
+          <p>We pride ourselves on maintaining a safe, supportive, and intellectually stimulating learning atmosphere, where each student is encouraged to discover their unique potential and rise as a leader within their community and beyond.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stories & Highlights -->
+    <section class="section">
+      <h3>Institutional Highlights & Stories</h3>
+      <div class="stories">
+        <!-- Example Story -->
+        <article class="story">
+          <figure class="image-box">
+            <img src="images/school3.jpg" alt="Mr Mchawa teaching Biology">
+            <figcaption class="overlay">International Visitors</figcaption>
+          </figure>
+          <h4>Global Partnerships</h4>
+          <p>Distinguished visitors from abroad have generously supported our learners by donating essential learning materials and sponsoring tuition fees for vulnerable students.</p>
+        </article>
+        <article class="story">
+          <figure class="image-box">
+            <img src="images/school4.jpg" alt="School Trip">
+            <figcaption class="overlay">Sustainability Week</figcaption>
+          </figure>
+          <h4>Sports & Enrichment Programs</h4>
+          <p>Our learners actively participate in athletics, debates, cultural festivals, and music competitions, cultivating resilience, teamwork, and creative expression.</p>
+        </article>
+      </div>
+    </section>
+
+
+    <hr style="border:2px solid #27AE60">
+  </main>
+</div>
+
+<br><br><br><br>
+
+<footer>
+    <p>© 2025 Matapwata Secondary School | 📍 Thyolo, Malawi | 📞 +265 884943060 |✉ P.O.Box 6, Goliati |Designed by Mnzathu </p>
+    <p>
+        <a href="https://wa.me/265884943060" target="_blank">WhatsApp</a> |
+        <a href="https://www.facebook.com/profile.php?id=61573559297292" target="_blank">Facebook</a> |
+        <a href="mailto:matapwatadaysecondaryschool@gmail.com">Email</a>
+    </p>
+</footer>
+
+
+<script>
+let slideIndex = 0;
+showSlides();
+function showSlides() {
+  let slides = document.getElementsByClassName("slide");
+  for (let i = 0; i < slides.length; i++) { slides[i].style.display = "none"; }
+  slideIndex++;
+  if (slideIndex > slides.length) {slideIndex = 1}
+  slides[slideIndex-1].style.display = "block";
+  setTimeout(showSlides, 3000);
+}
+function changeSlide(n) {
+  slideIndex += n-1;
+  showSlides();
+}
+</script>
+
+</body>
+</html>

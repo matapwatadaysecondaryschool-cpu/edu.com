@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matapwata Secondary School - Student Life</title>
+<style>
+/* ===== Global Styles ===== */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #F3F4F6;
+    color: #111827;
+    min-height: 100vh;
+}
+
+/* Page Wrapper */
+.page-wrapper {
+    display: flex;
+    flex-direction: row;
+    max-width: 1100px;
+    width: 95%;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: relative;
+    min-height: calc(100vh - 60px);
+}
+
+/* Sidebar (unchanged) */
+#sidebar {
+    width: 160px;
+    background: cadetBlue;
+    color: white;
+    padding: 15px 8px;
+    flex-shrink: 0;
+    position: fixed;
+    top: 0; 
+    bottom: 0;
+    left: calc(50% - 550px);
+    overflow-y: auto;
+    border-radius: 12px 0 0 12px;
+    text-align: center;
+    z-index: 10;
+}
+#sidebar img.logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 2px solid white;
+}
+#sidebar h2 { font-size: 1rem; margin: 5px 0; }
+#sidebar p.motto { font-size: 0.8rem; font-style: italic; margin-bottom: 10px; color: #E5E7EB; }
+#sidebar ul { list-style: none; padding: 0; margin: 0; }
+#sidebar ul li { margin: 2px 0; }
+#sidebar ul li a {
+    color: white; text-decoration: none; font-weight: bold;
+    display: block; padding: 6px; border-radius: 6px;
+    transition: background 0.3s;
+    font-size: 0.85rem;
+}
+#sidebar ul li a:hover, #sidebar ul li a.active { background: #111827; }
+
+/* Main Content */
+.main-content {
+    margin-left: 180px;
+    flex: 1;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* Page Header */
+.page-header {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #1E3A8A;
+    margin-bottom: 25px;
+    position: relative;
+}
+.page-header::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: #F59E0B;
+    margin: 12px auto 0;
+    border-radius: 2px;
+}
+
+/* Sections Grid */
+.section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+}
+
+/* Section Card */
+.section {
+    background: #ffffff;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    padding: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+.section h3 {
+    color: #1E3A8A;
+    margin-bottom: 12px;
+    font-size: 1.25rem;
+    border-left: 5px solid #F59E0B;
+    padding-left: 8px;
+}
+.section p, .section ul {
+    color: #374151;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+.section img {
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+/* Key Highlights */
+.section ul {
+    padding-left: 18px;
+}
+.section ul li {
+    margin-bottom: 8px;
+}
+
+/* Links */
+.section a.result-link {
+    display: inline-block;
+    background: #F59E0B;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: 0.3s;
+    font-weight: bold;
+}
+.section a.result-link:hover { background: #B45309; }
+
+/* Footer (unchanged) */
+footer {
+    background: #1E3A8A;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 14px;
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 1100px;
+    border-radius: 0 0 12px 12px;
+    z-index: 10;
+}
+footer p { margin: 4px 0; }
+footer a { color: #F59E0B; text-decoration: none; font-weight: bold; }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .page-wrapper { flex-direction: column; }
+    #sidebar {
+        position: relative;
+        width: 100%;
+        left: 0;
+        top: 0;
+        border-radius: 12px 12px 0 0;
+        overflow: hidden;
+    }
+    #sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+    #sidebar ul li {
+        margin: 0;
+        flex: 1 1 auto;
+        text-align: center;
+    }
+    #sidebar ul li a {
+        display: block;
+        padding: 10px 6px;
+        font-size: 0.9rem;
+    }
+    .main-content { margin-left: 0; padding: 15px; }
+    footer { width: 100%; border-radius: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+    <!-- Sidebar (unchanged) -->
+    <div id="sidebar">
+        <img src="images/school-logo.png" alt="School Logo" class="logo">
+        <h2>Matapwata Secondary School</h2>
+        <p class="motto">"<strong>Where Success is our Heartfelt Passion</strong>"</p>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="departments.html">Departments</a></li>
+            <li><a href="admissions.html">Admissions</a></li>
+            <li><a href="staff.html">Staff</a></li>
+            <li><a href="students.html" class="active">Student Life</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1 class="page-header">Student Life</h1>
+
+        <div class="section-grid">
+            <div class="section">
+                <h3>School Clubs & Societies</h3>
+                <p>Our learners thrive in vibrant clubs and societies such as Science, Debate, Drama, and Music. These platforms foster leadership, creativity, and teamwork.</p>
+                <img src="images/must.jpg" alt="Student Clubs">
+            </div>
+
+            <div class="section">
+                <h3>Excursions & Educational Trips</h3>
+                <p>We enrich learning with impactful trips, from wildlife conservation studies at Lengwe National Park to cultural exploration tours that broaden perspectives.</p>
+                <img src="images/gallery5.jpg" alt="School Trip">
+            </div>
+
+            <div class="section">
+                <h3>International Partnerships & Visitors</h3>
+                <p>We host global partners, whose generous support enhances opportunities and strengthens inclusive education.</p>
+                <img src="images/museum1.jpg" alt="Visitors from Scotland">
+            </div>
+
+            <div class="section">
+                <h3>Sports & Competitive Excellence</h3>
+                <p>Through football, netball, athletics, and inter-school tournaments, we cultivate discipline, resilience, teamwork, and sportsmanship.</p>
+                <img src="images/sports.jpg" alt="Sports Activities">
+            </div>
+
+           <div class="section">
+    <h3>Cultural & Extracurricular Enrichment</h3>
+    <p>Drama, music, debate, and art form the heartbeat of our cultural life, enhancing critical thinking, confidence, and creative expression.</p>
+   
+    <!-- Embedded YouTube Video -->
+    <div style="margin-top:15px; position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px;">
+        <iframe src="https://www.youtube.com/embed/bGyWLLsHmiA"
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen 
+                style="position: absolute; top:0; left:0; width:100%; height:100%;">
+        </iframe>
+    </div>
+</div>
+
+
+
+            <div class="section">
+                <h3>Community Engagement & Service</h3>
+                <p>Our learners contribute to society through clean-up campaigns, mentorship, and charitable initiatives, instilling compassion and civic responsibility.</p>
+                <img src="images/community.jpg" alt="Community Service">
+            </div>
+
+            <div class="section">
+                <h3>Key Highlights</h3>
+                <ul>
+                    <li>Consistent excellence in academics and extracurriculars.</li>
+                    <li>Strong commitment to community service.</li>
+                    <li>Valuable donor and institutional partnerships.</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>Access Student Results</h3>
+                <a href="https://sites.google.com/view/matapwata/students/" class="result-link">View Student Results</a>
+            </div>
+<br><br>
+        </div>
+    </div>
+</div>
+
+<br><br><br><br>
+
+<!-- Footer (unchanged) -->
+<footer>
+    <p>© 2025 Matapwata Secondary School | 📍 Thyolo, Malawi | 📞 +265 884943060 |✉ P.O.Box 6, Goliati |Designed by Mnzathu </p>
+    <p>
+        <a href="https://wa.me/265884943060" target="_blank">WhatsApp</a> |
+        <a href="https://www.facebook.com/profile.php?id=61573559297292" target="_blank">Facebook</a> |
+        <a href="mailto:matapwatadaysecondaryschool@gmail.com">Email</a>
+    </p>
+</footer>
+
+</body>
+</html>
